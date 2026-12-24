@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Анатомия и физиология — Подготовка к экзамену</title>
+<style>
+:root {
+--primary: #1e5f8e;
+--primary-dark: #14456a;
+--primary-light: #2a7ab5;
+--bg: #f4f7fa;
+--card: #fff;
+--text: #2c3e50;
+--text-light: #5a6c7d;
+--border: #e1e8ed;
+--shadow: 0 2px 8px rgba(0,0,0,0.08);
+--shadow-hover: 0 4px 16px rgba(0,0,0,0.12);
+--accent: #e74c3c;
+--success: #27ae60;
+--warning: #f39c12;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+background: var(--bg); color: var(--text);
+line-height: 1.6; min-height: 100vh;
+}
+header {
+background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+color: #fff; padding: 24px 20px; text-align: center;
+box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+position: sticky; top: 0; z-index: 100;
+}
+header h1 { font-size: 1.5rem; margin-bottom: 4px; animation: fadeInDown 0.6s ease; }
+header p { font-size: 0.9rem; opacity: 0.9; animation: fadeInDown 0.8s ease; }
+@keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideIn { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.7; } 100% { opacity: 1; } }
+
+.controls {
+display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+max-width: 700px; margin: 16px auto 0; animation: fadeIn 1s ease;
+}
+.search-bar { flex: 1; min-width: 250px; position: relative; }
+.search-bar input {
+width: 100%; padding: 12px 16px 12px 44px;
+border: none; border-radius: 30px; font-size: 1rem; outline: none;
+box-shadow: 0 2px 6px rgba(0,0,0,0.2); transition: box-shadow 0.3s ease;
+}
+.search-bar input:focus { box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+.search-bar::before {
+content: '🔍'; position: absolute; left: 16px; top: 50%;
+transform: translateY(-50%); font-size: 1.1rem;
+}
+.file-btn, .exam-trigger {
+padding: 12px 20px; background: #fff; color: var(--primary);
+border: none; border-radius: 30px; font-size: 0.95rem; font-weight: 600;
+cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+transition: transform 0.2s, background 0.2s;
+}
+.file-btn:hover, .exam-trigger:hover {
+transform: translateY(-2px); background: #f0f0f0;
+}
+#fileInput { display: none; }
+
+.layout {
+display: flex; max-width: 1400px; margin: 0 auto;
+padding: 20px; gap: 20px;
+}
+aside {
+width: 280px; flex-shrink: 0; position: sticky; top: 180px;
+align-self: flex-start; max-height: calc(100vh - 200px); overflow-y: auto;
+background: var(--card); border-radius: 12px;
+box-shadow: var(--shadow); padding: 16px;
+}
+aside h3 {
+font-size: 0.95rem; color: var(--primary); margin-bottom: 10px;
+padding-bottom: 8px; border-bottom: 2px solid var(--border);
+}
+aside a {
+display: block; padding: 8px 12px; color: var(--text);
+text-decoration: none; border-radius: 6px; font-size: 0.88rem;
+transition: background 0.2s, color 0.2s, transform 0.2s; margin-bottom: 2px;
+}
+aside a:hover { background: var(--bg); color: var(--primary); transform: translateX(4px); }
+main { flex: 1; min-width: 0; }
+
+.section-title {
+background: var(--primary); color: #fff; padding: 14px 20px;
+border-radius: 10px; margin: 24px 0 12px;
+font-size: 1.1rem; font-weight: 600;
+box-shadow: var(--shadow); animation: fadeIn 0.5s ease;
+}
+.q-card {
+background: var(--card); border-radius: 10px; margin-bottom: 10px;
+box-shadow: var(--shadow); overflow: hidden;
+border-left: 4px solid var(--primary);
+transition: transform 0.15s, box-shadow 0.15s;
+animation: slideIn 0.4s ease;
+}
+.q-card:hover { transform: translateY(-1px); box-shadow: var(--shadow-hover); }
+.q-header {
+padding: 14px 18px; cursor: pointer;
+display: flex; align-items: flex-start; gap: 12px;
+user-select: none; transition: background 0.2s;
+}
+.q-header:hover { background: rgba(30, 95, 142, 0.05); }
+.q-number {
+background: var(--primary); color: #fff;
+min-width: 34px; height: 34px; border-radius: 50%;
+display: flex; align-items: center; justify-content: center;
+font-weight: 700; font-size: 0.85rem; flex-shrink: 0;
+}
+.q-title { flex: 1; font-weight: 600; font-size: 0.95rem; padding-top: 4px; color: var(--text); }
+.q-toggle {
+color: var(--primary); font-size: 1.3rem; font-weight: bold;
+transition: transform 0.3s; flex-shrink: 0; padding-top: 2px;
+}
+.q-card.open .q-toggle { transform: rotate(45deg); }
+.q-answer {
+max-height: 0; overflow: hidden;
+transition: max-height 0.5s ease, padding 0.3s ease;
+padding: 0 18px; border-top: 1px solid var(--border);
+}
+.q-card.open .q-answer { max-height: 50000px; padding: 16px 18px; }
+.q-answer p { margin-bottom: 10px; font-size: 0.92rem; }
+.q-answer ul, .q-answer ol { margin: 8px 0 12px 22px; font-size: 0.92rem; }
+.q-answer li { margin-bottom: 5px; }
+.q-answer strong { color: var(--primary-dark); }
+.q-answer em { color: var(--text-light); font-style: italic; }
+
+.q-answer table {
+width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.88rem;
+}
+.q-answer th, .q-answer td {
+border: 1px solid var(--border); padding: 8px 12px;
+text-align: left; vertical-align: top;
+}
+.q-answer th {
+background: var(--bg); font-weight: 600;
+color: var(--primary-dark);
+}
+.q-answer tr:hover td { background: rgba(30, 95, 142, 0.03); }
+
+@media (max-width: 768px) {
+.q-answer table { display: block; width: 100%; border: none; }
+.q-answer thead { display: none; }
+.q-answer tbody { display: block; }
+.q-answer tr {
+display: block; margin-bottom: 15px;
+border: 1px solid var(--border); border-radius: 8px;
+background: var(--bg); box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.q-answer td {
+display: block; border: none;
+border-bottom: 1px solid var(--border);
+padding: 10px 12px; text-align: left;
+position: relative; padding-left: 45%; min-height: 40px;
+}
+.q-answer td:last-child { border-bottom: none; }
+.q-answer td::before {
+content: attr(data-label); position: absolute;
+left: 12px; top: 10px; font-weight: 600;
+color: var(--primary); width: 40%; font-size: 0.85rem;
+}
+}
+
+.progress {
+position: fixed; bottom: 20px; right: 20px;
+background: var(--primary); color: #fff;
+padding: 10px 18px; border-radius: 30px;
+font-size: 0.85rem; box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+z-index: 50; transition: transform 0.2s;
+}
+.progress:hover { transform: scale(1.05); }
+
+.loading {
+text-align: center; padding: 60px 20px;
+color: var(--text-light); font-size: 1.1rem;
+}
+.loading::after {
+content: ''; display: inline-block;
+width: 20px; height: 20px; margin-left: 10px;
+border: 3px solid var(--border);
+border-top-color: var(--primary);
+border-radius: 50%;
+animation: spin 0.8s linear infinite;
+vertical-align: middle;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ЭКЗАМЕН */
+.exam-modal {
+display: none; position: fixed; top: 0; left: 0;
+width: 100%; height: 100%;
+background: rgba(0,0,0,0.85); z-index: 1000;
+justify-content: center; align-items: center;
+animation: fadeIn 0.3s ease;
+}
+.exam-modal.active { display: flex; }
+.exam-content {
+background: var(--card); width: 90%; max-width: 800px;
+max-height: 90vh; overflow-y: auto;
+border-radius: 12px; padding: 20px; position: relative;
+box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+animation: slideIn 0.4s ease;
+}
+.exam-close {
+position: absolute; top: 15px; right: 15px;
+background: none; border: none; font-size: 1.5rem;
+cursor: pointer; color: var(--text);
+width: 36px; height: 36px; border-radius: 50%;
+transition: background 0.2s; z-index: 10;
+}
+.exam-close:hover { background: var(--bg); }
+.exam-screen { display: none; }
+.exam-screen.active { display: block; animation: fadeIn 0.4s ease; }
+.exam-screen h2 { color: var(--primary); margin-bottom: 15px; text-align: center; }
+.tickets-grid {
+display: grid; grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+gap: 10px; margin: 20px 0;
+}
+.ticket-btn {
+padding: 15px 0; background: var(--primary); color: white;
+border: none; border-radius: 8px; font-size: 1rem;
+font-weight: bold; cursor: pointer;
+transition: background 0.2s, transform 0.1s;
+}
+.ticket-btn:hover { background: var(--primary-dark); transform: scale(1.05); }
+.btn-primary {
+display: block; width: 100%; padding: 14px;
+background: var(--primary); color: white;
+border: none; border-radius: 8px; font-size: 1.1rem;
+font-weight: 600; cursor: pointer; margin-top: 20px;
+transition: background 0.2s;
+}
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-secondary {
+display: block; width: 100%; padding: 12px;
+background: var(--warning); color: white;
+border: none; border-radius: 8px; font-size: 1rem;
+font-weight: 600; cursor: pointer; margin-top: 15px;
+}
+.timer {
+position: sticky; top: 0; background: var(--primary);
+color: white; text-align: center; padding: 12px;
+font-size: 1.5rem; font-weight: bold;
+border-radius: 8px; margin-bottom: 20px; z-index: 10;
+transition: background 0.3s;
+}
+.timer.warning { background: var(--accent); animation: pulse 1s infinite; }
+.timer.critical { background: #c0392b; animation: pulse 0.5s infinite; }
+.exam-question-block {
+margin-bottom: 20px; background: var(--bg);
+padding: 15px; border-radius: 8px;
+border-left: 4px solid var(--primary);
+}
+.exam-question-block h3 { font-size: 1rem; margin-bottom: 10px; color: var(--primary-dark); }
+.exam-textarea {
+width: 100%; min-height: 150px; padding: 10px;
+border: 1px solid var(--border); border-radius: 6px;
+font-family: inherit; font-size: 0.95rem; resize: vertical;
+}
+.exam-textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(30, 95, 142, 0.1); }
+.result-item {
+background: var(--bg); padding: 15px;
+border-radius: 8px; margin-bottom: 15px;
+border-left: 4px solid var(--primary);
+}
+.result-item h4 { color: var(--primary-dark); margin-bottom: 8px; }
+.result-score {
+display: inline-block; background: var(--primary);
+color: white; padding: 4px 10px;
+border-radius: 20px; font-weight: bold; margin-bottom: 8px;
+}
+.result-score.high { background: var(--success); }
+.result-score.medium { background: var(--warning); }
+.result-score.low { background: var(--accent); }
+.result-feedback { font-size: 0.9rem; color: #555; margin-bottom: 8px; }
+.result-details { margin-top: 10px; cursor: pointer; }
+.result-details summary { color: var(--primary); font-weight: 600; padding: 5px 0; }
+.result-details div {
+margin-top: 10px; font-size: 0.9rem; color: #444;
+padding: 10px; background: white;
+border-radius: 6px; border: 1px solid var(--border);
+}
+.total-score {
+text-align: center; font-size: 1.5rem; font-weight: bold;
+color: var(--primary); margin: 20px 0; padding: 15px;
+background: var(--bg); border-radius: 8px;
+}
+.exam-info { text-align: center; margin-bottom: 15px; color: var(--text-light); }
+.exam-rules {
+background: var(--bg); padding: 15px;
+border-radius: 8px; margin-bottom: 20px;
+border-left: 4px solid var(--warning);
+}
+.exam-rules h4 { color: var(--warning); margin-bottom: 8px; }
+.exam-rules ul { margin-left: 20px; font-size: 0.9rem; }
+
+@media (max-width: 900px) {
+.layout { flex-direction: column; padding: 10px; }
+aside { width: 100%; position: static; max-height: none; }
+header h1 { font-size: 1.2rem; }
+.controls { flex-direction: column; }
+}
+@media (max-width: 600px) {
+header { padding: 16px 12px; }
+header h1 { font-size: 1.1rem; }
+.exam-content { width: 100%; height: 100%; max-height: 100%; border-radius: 0; padding: 15px; }
+.tickets-grid { grid-template-columns: repeat(4, 1fr); }
+.q-number { min-width: 30px; height: 30px; font-size: 0.8rem; }
+.progress { bottom: 10px; right: 10px; padding: 8px 14px; font-size: 0.8rem; }
+}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
+.q-card.highlight { border-left-color: var(--warning); box-shadow: 0 0 0 2px var(--warning); }
+</style>
+</head>
+<body>
+<header>
+<h1>Анатомия и физиология</h1>
+<p>Полный сборник ответов · Специальность «Сестринское дело»</p>
+<div class="controls">
+<div class="search-bar">
+<input type="text" id="searchInput" placeholder="Поиск по вопросам и ответам...">
+</div>
+<label for="fileInput" class="file-btn">📂 Загрузить файл</label>
+<input type="file" id="fileInput" accept=".txt">
+<button id="examBtn" class="exam-trigger">🎓 Экзамен</button>
+</div>
+</header>
+
+<div class="layout">
+<aside id="sidebar">
+<h3>Разделы</h3>
+<div id="sidebarContent">
+<p style="color:var(--text-light); font-size:0.85rem;">Загрузите файл с вопросами...</p>
+</div>
+</aside>
+<main id="mainContent">
+<div class="loading">Загрузка вопросов</div>
+</main>
+</div>
+
+<div class="progress" id="progress">0 / 0</div>
+
+<!-- МОДАЛЬНОЕ ОКНО ЭКЗАМЕНА -->
+<div id="examModal" class="exam-modal">
+<div class="exam-content">
+<button class="exam-close" onclick="closeExam()">×</button>
+<div id="screenSelect" class="exam-screen active">
+<h2>🎓 Экзаменационная проверка</h2>
+<div class="exam-info">Выберите номер билета для сдачи экзамена</div>
+<div class="exam-rules">
+<h4>📋 Правила экзамена:</h4>
+<ul>
+<li>Всего 34 билета, в каждом — 3 случайных вопроса</li>
+<li>Время на выполнение: 30 минут</li>
+<li>Напишите развернутый ответ на каждый вопрос</li>
+<li>Оценка по 10-балльной шкале за каждый вопрос</li>
+<li>После завершения — подробный разбор с эталонными ответами</li>
+</ul>
+</div>
+<div class="tickets-grid" id="ticketsGrid"></div>
+</div>
+<div id="screenExam" class="exam-screen">
+<div class="timer" id="timerDisplay">30:00</div>
+<div id="questionsContainer"></div>
+<button class="btn-primary" onclick="finishExam()">✓ Завершить экзамен</button>
+<button class="btn-secondary" onclick="closeExam()">✕ Прервать экзамен</button>
+</div>
+<div id="screenResult" class="exam-screen">
+<h2>📊 Результаты экзамена</h2>
+<div class="total-score" id="totalScoreDisplay"></div>
+<div id="resultsContainer"></div>
+<button class="btn-primary" onclick="resetExam()">🔄 Вернуться к выбору билетов</button>
+</div>
+</div>
+</div>
+
+<script>
+/* =========================================================
+   ПАРСЕР ТЕКСТОВОГО ФАЙЛА
+   Формат:
+   ВОПРОС X. Заголовок
+   Раздел: Название
+   Ответ: Текст...
+   [ТАБЛИЦА: Название]
+   Кол1 | Кол2 | Кол3
+   Знач1 | Знач2 | Знач3
+   [КОНЕЦ ТАБЛИЦЫ]
+   -----------------------------------------------------------
+   ========================================================= */
+
+function parseQuestions(text) {
+    const questions = [];
+    // Разбиваем по разделителям "----" или по "ВОПРОС X."
+    const blocks = text.split(/\n-{10,}\n|\n={10,}\n/);
+
+    blocks.forEach(block => {
+        block = block.trim();
+        if (!block) return;
+
+        // Ищем начало вопроса
+        const qMatch = block.match(/^ВОПРОС\s+(\d+)[\.\s]+(.+?)(?:\n|$)/m);
+        if (!qMatch) return;
+
+        const num = parseInt(qMatch[1]);
+        const title = qMatch[2].trim();
+
+        // Извлекаем раздел
+        let section = '';
+        const secMatch = block.match(/^Раздел:\s*(.+?)$/m);
+        if (secMatch) section = secMatch[1].trim();
+
+        // Извлекаем ответ (всё после "Ответ:")
+        let answer = '';
+        const ansIdx = block.indexOf('Ответ:');
+        if (ansIdx !== -1) {
+            answer = block.substring(ansIdx + 'Ответ:'.length).trim();
+        } else {
+            // Если нет "Ответ:", берём всё после заголовка и раздела
+            answer = block.substring(qMatch[0].length).trim();
+            if (secMatch) {
+                answer = answer.replace(/^Раздел:.*?\n/, '').trim();
+            }
+        }
+
+        // Преобразуем ответ в HTML
+        const answerHtml = formatAnswer(answer);
+
+        questions.push({ num, title, section, answer, answerHtml });
+    });
+
+    return questions;
+}
+
+function formatAnswer(text) {
+    if (!text) return '<p><em>Ответ отсутствует</em></p>';
+
+    // Сначала обрабатываем таблицы
+    let html = text.replace(/\[ТАБЛИЦА:\s*([^\]]+)\]([\s\S]*?)\[КОНЕЦ ТАБЛИЦЫ\]/g, (match, title, body) => {
+        return buildTable(title.trim(), body);
+    });
+
+    // Разбиваем на абзацы по двойному переносу
+    const paragraphs = html.split(/\n\s*\n/);
+    let result = '';
+    paragraphs.forEach(p => {
+        p = p.trim();
+        if (!p) return;
+        // Если уже таблица — не оборачиваем в <p>
+        if (p.startsWith('<table')) {
+            result += p;
+        } else {
+            // Обрабатываем переносы строк внутри абзаца
+            const lines = p.split('\n').map(l => l.trim()).filter(l => l);
+            // Проверяем, есть ли маркеры списков
+            const isList = lines.every(l => /^[\-\*\•]\s/.test(l) || /^\d+[\.\)]\s/.test(l));
+            if (isList && lines.length > 1) {
+                const isOrdered = /^\d+[\.\)]\s/.test(lines[0]);
+                const tag = isOrdered ? 'ol' : 'ul';
+                const items = lines.map(l => l.replace(/^[\-\*\•]\s+|^\d+[\.\)]\s+/, '')).map(l => `<li>${escapeHtml(l)}</li>`).join('');
+                result += `<${tag}>${items}</${tag}>`;
+            } else {
+                result += `<p>${escapeHtml(p).replace(/\n/g, '<br>')}</p>`;
+            }
+        }
+    });
+
+    return result;
+}
+
+function buildTable(title, body) {
+    const lines = body.split('\n').map(l => l.trim()).filter(l => l);
+    if (lines.length === 0) return '';
+
+    let html = '<table>';
+    html += `<caption style="caption-side:top; text-align:left; font-weight:600; color:var(--primary-dark); padding:6px 0; font-size:0.9rem;">${escapeHtml(title)}</caption>`;
+
+    // Первая строка — заголовки
+    const headers = lines[0].split('|').map(c => c.trim());
+    html += '<thead><tr>';
+    headers.forEach(h => { html += `<th>${escapeHtml(h)}</th>`; });
+    html += '</tr></thead><tbody>';
+
+    // Остальные строки — данные
+    for (let i = 1; i < lines.length; i++) {
+        const cells = lines[i].split('|').map(c => c.trim());
+        html += '<tr>';
+        cells.forEach(c => { html += `<td>${escapeHtml(c)}</td>`; });
+        html += '</tr>';
+    }
+    html += '</tbody></table>';
+    return html;
+}
+
+function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+}
+
+/* =========================================================
+   РЕНДЕРИНГ СТРАНИЦЫ
+   ========================================================= */
+
+let allQuestions = [];
+let sectionsMap = {};
+
+function renderAll(questions) {
+    allQuestions = questions;
+    const main = document.getElementById('mainContent');
+    const sidebar = document.getElementById('sidebarContent');
+    main.innerHTML = '';
+    sidebar.innerHTML = '';
+    sectionsMap = {};
+
+    if (questions.length === 0) {
+        main.innerHTML = '<div class="loading" style="color:var(--accent);">В файле не найдено вопросов. Проверьте формат.</div>';
+        return;
+    }
+
+    // Группируем по разделам
+    let currentSection = null;
+    let sectionCounter = 1;
+    questions.forEach(q => {
+        const sec = q.section || 'Без раздела';
+        if (!sectionsMap[sec]) {
+            sectionsMap[sec] = { id: 's' + sectionCounter++, name: sec, questions: [] };
+        }
+        sectionsMap[sec].questions.push(q);
+    });
+
+    // Боковое меню
+    Object.values(sectionsMap).forEach(sec => {
+        const a = document.createElement('a');
+        a.href = '#' + sec.id;
+        const range = sec.questions.length > 1
+            ? ` (${sec.questions[0].num}–${sec.questions[sec.questions.length-1].num})`
+            : ` (${sec.questions[0].num})`;
+        a.textContent = sec.name + range;
+        sidebar.appendChild(a);
+    });
+
+    // Основной контент
+    Object.values(sectionsMap).forEach(sec => {
+        const secTitle = document.createElement('div');
+        secTitle.className = 'section-title';
+        secTitle.id = sec.id;
+        secTitle.textContent = `${sec.name} (Вопросы ${sec.questions[0].num}–${sec.questions[sec.questions.length-1].num})`;
+        main.appendChild(secTitle);
+
+        sec.questions.forEach(q => {
+            const card = document.createElement('div');
+            card.className = 'q-card';
+            card.dataset.num = q.num;
+            card.innerHTML = `
+                <div class="q-header">
+                    <span class="q-number">${q.num}</span>
+                    <span class="q-title">${escapeHtml(q.title)}</span>
+                    <span class="q-toggle">+</span>
+                </div>
+                <div class="q-answer">${q.answerHtml}</div>
+            `;
+            main.appendChild(card);
+        });
+    });
+
+    // Обновляем счётчик
+    document.getElementById('progress').textContent = `${questions.length} / ${questions.length}`;
+
+    // Навешиваем обработчики
+    attachHandlers();
+    addDataLabels();
+}
+
+function attachHandlers() {
+    document.querySelectorAll('.q-header').forEach(h => {
+        h.addEventListener('click', () => h.parentElement.classList.toggle('open'));
+    });
+}
+
+function addDataLabels() {
+    document.querySelectorAll('.q-answer table').forEach(table => {
+        const headers = [];
+        table.querySelectorAll('thead th').forEach(th => headers.push(th.textContent.trim()));
+        table.querySelectorAll('tbody tr').forEach(row => {
+            row.querySelectorAll('td').forEach((cell, i) => {
+                if (headers[i]) cell.setAttribute('data-label', headers[i]);
+            });
+        });
+    });
+}
+
+/* =========================================================
+   ПОИСК
+   ========================================================= */
+document.getElementById('searchInput').addEventListener('input', (e) => {
+    const q = e.target.value.toLowerCase().trim();
+    const cards = document.querySelectorAll('.q-card');
+    const sections = document.querySelectorAll('.section-title');
+
+    cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        if (!q || text.includes(q)) {
+            card.style.display = '';
+            if (q && text.includes(q)) card.classList.add('open');
+            else card.classList.remove('open');
+        } else {
+            card.style.display = 'none';
+        }
+    });
+
+    sections.forEach(sec => {
+        let next = sec.nextElementSibling;
+        let hasVisible = false;
+        while (next && !next.classList.contains('section-title')) {
+            if (next.classList.contains('q-card') && next.style.display !== 'none') hasVisible = true;
+            next = next.nextElementSibling;
+        }
+        sec.style.display = hasVisible ? '' : 'none';
+    });
+});
+
+/* =========================================================
+   ЗАГРУЗКА ФАЙЛА
+   ========================================================= */
+document.getElementById('fileInput').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+        const text = ev.target.result;
+        const questions = parseQuestions(text);
+        renderAll(questions);
+    };
+    reader.readAsText(file, 'UTF-8');
+});
+
+/* =========================================================
+   ЛОГИКА ЭКЗАМЕНА
+   ========================================================= */
+let currentTicketQuestions = [];
+let timerInterval;
+let timeLeft = 1800;
+
+function initTickets() {
+    const grid = document.getElementById('ticketsGrid');
+    grid.innerHTML = '';
+    for (let i = 1; i <= 34; i++) {
+        const btn = document.createElement('button');
+        btn.className = 'ticket-btn';
+        btn.textContent = `Билет ${i}`;
+        btn.onclick = () => startExam(i);
+        grid.appendChild(btn);
+    }
+}
+
+function openExam() {
+    if (allQuestions.length === 0) {
+        alert('Сначала загрузите файл с вопросами!');
+        return;
+    }
+    document.getElementById('examModal').classList.add('active');
+    document.getElementById('screenSelect').classList.add('active');
+    document.getElementById('screenExam').classList.remove('active');
+    document.getElementById('screenResult').classList.remove('active');
+    initTickets();
+}
+
+function closeExam() {
+    document.getElementById('examModal').classList.remove('active');
+    clearInterval(timerInterval);
+}
+
+document.getElementById('examBtn').onclick = openExam;
+
+function startExam(ticketNum) {
+    const shuffled = [...allQuestions].sort(() => 0.5 - Math.random());
+    currentTicketQuestions = shuffled.slice(0, 3);
+
+    const container = document.getElementById('questionsContainer');
+    container.innerHTML = `<h3 style="text-align:center; margin-bottom:20px;">📝 Билет №${ticketNum}</h3>`;
+    currentTicketQuestions.forEach((q, idx) => {
+        const div = document.createElement('div');
+        div.className = 'exam-question-block';
+        div.innerHTML = `
+            <h3>Вопрос ${idx + 1}: ${escapeHtml(q.title)}</h3>
+            <textarea class="exam-textarea" id="answer-${idx}" placeholder="Напишите ваш развернутый ответ..."></textarea>
+        `;
+        container.appendChild(div);
+    });
+
+    document.getElementById('screenSelect').classList.remove('active');
+    document.getElementById('screenExam').classList.add('active');
+
+    timeLeft = 1800;
+    updateTimerDisplay();
+    clearInterval(timerInterval);
+    timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimerDisplay();
+        if (timeLeft <= 0) finishExam();
+    }, 1000);
+}
+
+function updateTimerDisplay() {
+    const m = Math.floor(timeLeft / 60);
+    const s = timeLeft % 60;
+    const d = document.getElementById('timerDisplay');
+    d.textContent = `${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+    d.classList.remove('warning', 'critical');
+    if (timeLeft < 60) d.classList.add('critical');
+    else if (timeLeft < 300) d.classList.add('warning');
+}
+
+function finishExam() {
+    clearInterval(timerInterval);
+    document.getElementById('screenExam').classList.remove('active');
+    document.getElementById('screenResult').classList.add('active');
+
+    const resultsContainer = document.getElementById('resultsContainer');
+    resultsContainer.innerHTML = '';
+    let totalScore = 0;
+
+    currentTicketQuestions.forEach((q, idx) => {
+        const userAnswer = document.getElementById(`answer-${idx}`).value.trim();
+        let score = 0, feedback = '';
+
+        if (!userAnswer) {
+            score = 0;
+            feedback = '❌ Ответ отсутствует.';
+        } else {
+            const words = userAnswer.split(/\s+/).length;
+            const keywords = extractKeywords(q.answer);
+            const matches = keywords.filter(k => userAnswer.toLowerCase().includes(k.toLowerCase()));
+            const matchPercent = keywords.length > 0 ? matches.length / keywords.length : 0;
+
+            if (words < 10) { score = 2; feedback = '⚠️ Слишком кратко.'; }
+            else if (matchPercent > 0.6 && words > 50) { score = 10; feedback = '✅ Отличный ответ!'; }
+            else if (matchPercent > 0.4 && words > 30) { score = 8; feedback = '👍 Хороший ответ.'; }
+            else if (matchPercent > 0.2) { score = 6; feedback = '📝 Ответ поверхностный.'; }
+            else { score = 4; feedback = '⚠️ Ответ содержит неточности.'; }
+        }
+
+        totalScore += score;
+        const resDiv = document.createElement('div');
+        resDiv.className = 'result-item';
+        const scoreClass = score >= 8 ? 'high' : score >= 5 ? 'medium' : 'low';
+        resDiv.innerHTML = `
+            <h4>Вопрос ${idx + 1}: ${escapeHtml(q.title)}</h4>
+            <div class="result-score ${scoreClass}">Оценка: ${score}/10</div>
+            <div class="result-feedback"><strong>Комментарий:</strong> ${feedback}</div>
+            <div class="result-feedback"><strong>Объём ответа:</strong> ${userAnswer ? userAnswer.split(/\s+/).length : 0} слов</div>
+            <details class="result-details">
+                <summary>📖 Показать эталонный ответ</summary>
+                <div>${q.answerHtml}</div>
+            </details>
+        `;
+        resultsContainer.appendChild(resDiv);
+    });
+
+    const maxScore = 30;
+    const percentage = Math.round((totalScore / maxScore) * 100);
+    let grade = percentage >= 90 ? 'Отлично 🏆' : percentage >= 75 ? 'Хорошо 👍' : percentage >= 60 ? 'Удовлетворительно 📝' : 'Неудовлетворительно ❌';
+
+    document.getElementById('totalScoreDisplay').innerHTML = `
+        Итоговый балл: ${totalScore} / ${maxScore} (${percentage}%)<br>
+        <span style="font-size:1.2rem; margin-top:10px; display:block;">${grade}</span>
+    `;
+}
+
+function resetExam() {
+    document.getElementById('screenResult').classList.remove('active');
+    document.getElementById('screenSelect').classList.add('active');
+}
+
+function extractKeywords(text) {
+    const tmp = document.createElement('div');
+    tmp.innerHTML = text;
+    const plain = tmp.innerText || tmp.textContent;
+    return plain.match(/[а-яА-ЯёЁ]{5,}/g) || [];
+}
+
+document.getElementById('examModal').addEventListener('click', (e) => {
+    if (e.target === document.getElementById('examModal')) closeExam();
+});
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeExam();
+});
+
+/* =========================================================
+   ВСТРОЕННЫЙ ТЕКСТ (FALLBACK) — загружается сразу
+   ========================================================= */
+// Если пользователь не загрузил файл — показываем подсказку
+window.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('mainContent').innerHTML = `
+        <div style="background:var(--card); padding:30px; border-radius:12px; box-shadow:var(--shadow); text-align:center; margin:20px 0;">
+            <h2 style="color:var(--primary); margin-bottom:15px;">📂 Загрузите файл с вопросами</h2>
+            <p style="color:var(--text-light); margin-bottom:20px;">
+                Нажмите кнопку <strong>«Загрузить файл»</strong> вверху страницы и выберите текстовый файл <code>.txt</code> в формате:<br>
+                <code style="background:var(--bg); padding:2px 6px; border-radius:4px;">ВОПРОС 1. Заголовок</code><br>
+                <code style="background:var(--bg); padding:2px 6px; border-radius:4px;">Раздел: Название</code><br>
+                <code style="background:var(--bg); padding:2px 6px; border-radius:4px;">Ответ: Текст ответа...</code><br>
+                <code style="background:var(--bg); padding:2px 6px; border-radius:4px;">[ТАБЛИЦА: Название]</code><br>
+                <code style="background:var(--bg); padding:2px 6px; border-radius:4px;">Кол1 | Кол2 | Кол3</code><br>
+                <code style="background:var(--bg); padding:2px 6px; border-radius:4px;">[КОНЕЦ ТАБЛИЦЫ]</code>
+            </p>
+            <p style="color:var(--text-light); font-size:0.9rem;">
+                После загрузки автоматически появятся все вопросы, боковое меню, поиск и режим экзамена.
+            </p>
+        </div>
+    `;
+    document.getElementById('progress').textContent = '0 / 0';
+});
+</script>
+</body>
+</html>
