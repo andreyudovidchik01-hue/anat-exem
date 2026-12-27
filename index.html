@@ -6,743 +6,408 @@
 <title>Анатомия и физиология — Подготовка к экзамену</title>
 <style>
 :root {
---primary: #1e5f8e;
---primary-dark: #14456a;
---primary-light: #2a7ab5;
---bg: #f4f7fa;
---card: #fff;
---text: #2c3e50;
---text-light: #5a6c7d;
---border: #e1e8ed;
---shadow: 0 2px 8px rgba(0,0,0,0.08);
---shadow-hover: 0 4px 16px rgba(0,0,0,0.12);
---accent: #e74c3c;
---success: #27ae60;
---warning: #f39c12;
+--primary: #1e5f8e; --primary-dark: #14456a; --primary-light: #2a7ab5;
+--bg: #f4f7fa; --card: #fff; --text: #2c3e50; --text-light: #5a6c7d;
+--border: #e1e8ed; --shadow: 0 2px 8px rgba(0,0,0,0.08); --shadow-hover: 0 4px 16px rgba(0,0,0,0.12);
+--accent: #e74c3c; --success: #27ae60; --warning: #f39c12;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
-body {
-font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-background: var(--bg); color: var(--text);
-line-height: 1.6; min-height: 100vh;
-}
-header {
-background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-color: #fff; padding: 24px 20px; text-align: center;
-box-shadow: 0 2px 10px rgba(0,0,0,0.15);
-position: sticky; top: 0; z-index: 100;
-}
-header h1 { font-size: 1.5rem; margin-bottom: 4px; animation: fadeInDown 0.6s ease; }
-header p { font-size: 0.9rem; opacity: 0.9; animation: fadeInDown 0.8s ease; }
-@keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; }
+header { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; padding: 24px 20px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.15); position: sticky; top: 0; z-index: 100; }
+header h1 { font-size: 1.5rem; margin-bottom: 4px; }
+header p { font-size: 0.9rem; opacity: 0.9; }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes slideIn { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
 @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.7; } 100% { opacity: 1; } }
-
-.search-bar {
-max-width: 700px; margin: 16px auto 0; position: relative; animation: fadeIn 1s ease;
-}
-.search-bar input {
-width: 100%; padding: 12px 16px 12px 44px; border: none; border-radius: 30px;
-font-size: 1rem; outline: none; box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-transition: box-shadow 0.3s ease;
-}
-.search-bar input:focus { box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
-.search-bar::before {
-content: '🔍'; position: absolute; left: 16px; top: 50%;
-transform: translateY(-50%); font-size: 1.1rem;
-}
-.exam-trigger {
-margin-top: 15px; padding: 12px 24px; background: #fff; color: var(--primary);
-border: none; border-radius: 30px; font-size: 1rem; font-weight: 600;
-cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
-animation: fadeIn 1.2s ease;
-}
-.exam-trigger:hover { transform: translateY(-2px); background: #f0f0f0; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
-
+.controls { max-width: 700px; margin: 16px auto 0; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.search-bar { flex: 1; min-width: 220px; position: relative; }
+.search-bar input { width: 100%; padding: 12px 16px 12px 44px; border: none; border-radius: 30px; font-size: 1rem; outline: none; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+.search-bar::before { content: '🔍'; position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font-size: 1.1rem; }
+.btn-pill { padding: 12px 20px; background: #fff; color: var(--primary); border: none; border-radius: 30px; font-size: 0.95rem; font-weight: 600; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.2); transition: transform .2s; }
+.btn-pill:hover { transform: translateY(-2px); }
+#fileInput { display: none; }
 .layout { display: flex; max-width: 1400px; margin: 0 auto; padding: 20px; gap: 20px; }
-aside {
-width: 280px; flex-shrink: 0; position: sticky; top: 180px;
-align-self: flex-start; max-height: calc(100vh - 200px); overflow-y: auto;
-background: var(--card); border-radius: 12px; box-shadow: var(--shadow); padding: 16px;
-}
-aside h3 {
-font-size: 0.95rem; color: var(--primary); margin-bottom: 10px;
-padding-bottom: 8px; border-bottom: 2px solid var(--border);
-}
-aside a {
-display: block; padding: 8px 12px; color: var(--text); text-decoration: none;
-border-radius: 6px; font-size: 0.88rem; transition: background 0.2s, color 0.2s, transform 0.2s;
-margin-bottom: 2px;
-}
+aside { width: 280px; flex-shrink: 0; position: sticky; top: 180px; align-self: flex-start; max-height: calc(100vh - 200px); overflow-y: auto; background: var(--card); border-radius: 12px; box-shadow: var(--shadow); padding: 16px; }
+aside h3 { font-size: 0.95rem; color: var(--primary); margin-bottom: 10px; padding-bottom: 8px; border-bottom: 2px solid var(--border); }
+aside a { display: block; padding: 8px 12px; color: var(--text); text-decoration: none; border-radius: 6px; font-size: 0.88rem; transition: background .2s, color .2s, transform .2s; margin-bottom: 2px; }
 aside a:hover { background: var(--bg); color: var(--primary); transform: translateX(4px); }
 main { flex: 1; min-width: 0; }
-
-.section-title {
-background: var(--primary); color: #fff; padding: 14px 20px; border-radius: 10px;
-margin: 24px 0 12px; font-size: 1.1rem; font-weight: 600;
-box-shadow: var(--shadow); animation: fadeIn 0.5s ease;
-}
-.q-card {
-background: var(--card); border-radius: 10px; margin-bottom: 10px;
-box-shadow: var(--shadow); overflow: hidden; border-left: 4px solid var(--primary);
-transition: transform 0.15s, box-shadow 0.15s; animation: slideIn 0.4s ease;
-}
+.section-title { background: var(--primary); color: #fff; padding: 14px 20px; border-radius: 10px; margin: 24px 0 12px; font-size: 1.1rem; font-weight: 600; box-shadow: var(--shadow); }
+.q-card { background: var(--card); border-radius: 10px; margin-bottom: 10px; box-shadow: var(--shadow); overflow: hidden; border-left: 4px solid var(--primary); transition: transform .15s, box-shadow .15s; animation: slideIn .4s ease; }
 .q-card:hover { transform: translateY(-1px); box-shadow: var(--shadow-hover); }
-.q-header {
-padding: 14px 18px; cursor: pointer; display: flex; align-items: flex-start;
-gap: 12px; user-select: none; transition: background 0.2s;
-}
-.q-header:hover { background: rgba(30, 95, 142, 0.05); }
-.q-number {
-background: var(--primary); color: #fff; min-width: 34px; height: 34px;
-border-radius: 50%; display: flex; align-items: center; justify-content: center;
-font-weight: 700; font-size: 0.85rem; flex-shrink: 0;
-}
-.q-title { flex: 1; font-weight: 600; font-size: 0.95rem; padding-top: 4px; color: var(--text); }
-.q-toggle {
-color: var(--primary); font-size: 1.3rem; font-weight: bold;
-transition: transform 0.3s; flex-shrink: 0; padding-top: 2px;
-}
+.q-header { padding: 14px 18px; cursor: pointer; display: flex; align-items: flex-start; gap: 12px; user-select: none; }
+.q-header:hover { background: rgba(30,95,142,0.05); }
+.q-number { background: var(--primary); color: #fff; min-width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; flex-shrink: 0; }
+.q-title { flex: 1; font-weight: 600; font-size: 0.95rem; padding-top: 4px; }
+.q-toggle { color: var(--primary); font-size: 1.3rem; font-weight: bold; transition: transform .3s; flex-shrink: 0; padding-top: 2px; }
 .q-card.open .q-toggle { transform: rotate(45deg); }
-.q-answer {
-max-height: 0; overflow: hidden; transition: max-height 0.5s ease, padding 0.3s ease;
-padding: 0 18px; border-top: 1px solid var(--border);
-}
-.q-card.open .q-answer { max-height: 35000px; padding: 16px 18px; }
+.q-answer { max-height: 0; overflow: hidden; transition: max-height .5s ease, padding .3s ease; padding: 0 18px; border-top: 1px solid var(--border); }
+.q-card.open .q-answer { max-height: 60000px; padding: 16px 18px; }
 .q-answer p { margin-bottom: 10px; font-size: 0.92rem; }
 .q-answer ul, .q-answer ol { margin: 8px 0 12px 22px; font-size: 0.92rem; }
 .q-answer li { margin-bottom: 5px; }
-.q-answer strong { color: var(--primary-dark); }
-.q-answer em { color: var(--text-light); font-style: italic; }
-
 .q-answer table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.88rem; }
 .q-answer th, .q-answer td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; vertical-align: top; }
-.q-answer th { background: var(--bg); font-weight: 600; position: sticky; top: 0; color: var(--primary-dark); }
-.q-answer tr:hover td { background: rgba(30, 95, 142, 0.03); }
-
+.q-answer th { background: var(--bg); font-weight: 600; color: var(--primary-dark); }
 @media (max-width: 768px) {
 .q-answer table { display: block; width: 100%; border: none; }
 .q-answer thead { display: none; }
 .q-answer tbody { display: block; }
-.q-answer tr {
-display: block; margin-bottom: 15px; border: 1px solid var(--border);
-border-radius: 8px; background: var(--bg); box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-}
-.q-answer td {
-display: block; border: none; border-bottom: 1px solid var(--border);
-padding: 10px 12px; text-align: left; position: relative;
-padding-left: 45%; min-height: 40px;
-}
+.q-answer tr { display: block; margin-bottom: 15px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); }
+.q-answer td { display: block; border: none; border-bottom: 1px solid var(--border); padding: 10px 12px 10px 45%; position: relative; min-height: 40px; }
 .q-answer td:last-child { border-bottom: none; }
-.q-answer td::before {
-content: attr(data-label); position: absolute; left: 12px; top: 10px;
-font-weight: 600; color: var(--primary); width: 40%; font-size: 0.85rem;
+.q-answer td::before { content: attr(data-label); position: absolute; left: 12px; top: 10px; font-weight: 600; color: var(--primary); width: 40%; font-size: 0.85rem; }
 }
-}
-
-.progress {
-position: fixed; bottom: 20px; right: 20px; background: var(--primary);
-color: #fff; padding: 10px 18px; border-radius: 30px; font-size: 0.85rem;
-box-shadow: 0 4px 12px rgba(0,0,0,0.25); z-index: 50; transition: transform 0.2s;
-}
-.progress:hover { transform: scale(1.05); }
-
-.exam-modal {
-display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-background: rgba(0,0,0,0.85); z-index: 1000;
-justify-content: center; align-items: center; animation: fadeIn 0.3s ease;
-}
+.progress { position: fixed; bottom: 20px; right: 20px; background: var(--primary); color: #fff; padding: 10px 18px; border-radius: 30px; font-size: 0.85rem; box-shadow: 0 4px 12px rgba(0,0,0,0.25); z-index: 50; }
+.loading { text-align: center; padding: 60px 20px; color: var(--text-light); font-size: 1.1rem; }
+.loading::after { content:''; display:inline-block; width:20px; height:20px; margin-left:10px; border:3px solid var(--border); border-top-color: var(--primary); border-radius:50%; animation: spin .8s linear infinite; vertical-align:middle; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.err-box { background: #ffebee; color: #c62828; padding: 25px 30px; border-radius: 12px; border-left: 5px solid #e53935; margin: 20px 0; text-align: center; }
+.err-box code { background: #fff; padding: 2px 8px; border-radius: 4px; }
+.exam-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 1000; justify-content: center; align-items: center; }
 .exam-modal.active { display: flex; }
-.exam-content {
-background: var(--card); width: 90%; max-width: 800px; max-height: 90vh;
-overflow-y: auto; border-radius: 12px; padding: 20px; position: relative;
-box-shadow: 0 10px 30px rgba(0,0,0,0.3); animation: slideIn 0.4s ease;
-}
-.exam-close {
-position: absolute; top: 15px; right: 15px; background: none; border: none;
-font-size: 1.5rem; cursor: pointer; color: var(--text); width: 36px; height: 36px;
-border-radius: 50%; transition: background 0.2s; z-index: 10;
-}
+.exam-content { background: var(--card); width: 90%; max-width: 800px; max-height: 90vh; overflow-y: auto; border-radius: 12px; padding: 20px; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+.exam-close { position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text); width: 36px; height: 36px; border-radius: 50%; z-index: 10; }
 .exam-close:hover { background: var(--bg); }
 .exam-screen { display: none; }
-.exam-screen.active { display: block; animation: fadeIn 0.4s ease; }
+.exam-screen.active { display: block; }
 .exam-screen h2 { color: var(--primary); margin-bottom: 15px; text-align: center; }
-.tickets-grid {
-display: grid; grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
-gap: 10px; margin: 20px 0;
-}
-.ticket-btn {
-padding: 15px 0; background: var(--primary); color: white; border: none;
-border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer;
-transition: background 0.2s, transform 0.1s;
-}
+.tickets-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 10px; margin: 20px 0; }
+.ticket-btn { padding: 15px 0; background: var(--primary); color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; }
 .ticket-btn:hover { background: var(--primary-dark); transform: scale(1.05); }
-.btn-primary {
-display: block; width: 100%; padding: 14px; background: var(--primary);
-color: white; border: none; border-radius: 8px; font-size: 1.1rem;
-font-weight: 600; cursor: pointer; margin-top: 20px; transition: background 0.2s;
-}
-.btn-primary:hover { background: var(--primary-dark); }
-.btn-secondary {
-display: block; width: 100%; padding: 12px; background: var(--warning);
-color: white; border: none; border-radius: 8px; font-size: 1rem;
-font-weight: 600; cursor: pointer; margin-top: 15px; transition: background 0.2s;
-}
-.timer {
-position: sticky; top: 0; background: var(--primary); color: white;
-text-align: center; padding: 12px; font-size: 1.5rem; font-weight: bold;
-border-radius: 8px; margin-bottom: 20px; z-index: 10;
-box-shadow: 0 2px 5px rgba(0,0,0,0.1); transition: background 0.3s;
-}
+.btn-primary { display: block; width: 100%; padding: 14px; background: var(--primary); color: #fff; border: none; border-radius: 8px; font-size: 1.1rem; font-weight: 600; cursor: pointer; margin-top: 20px; }
+.btn-secondary { display: block; width: 100%; padding: 12px; background: var(--warning); color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; margin-top: 15px; }
+.timer { position: sticky; top: 0; background: var(--primary); color: #fff; text-align: center; padding: 12px; font-size: 1.5rem; font-weight: bold; border-radius: 8px; margin-bottom: 20px; z-index: 10; }
 .timer.warning { background: var(--accent); animation: pulse 1s infinite; }
-.timer.critical { background: #c0392b; animation: pulse 0.5s infinite; }
-.exam-question-block {
-margin-bottom: 20px; background: var(--bg); padding: 15px;
-border-radius: 8px; border-left: 4px solid var(--primary);
-}
+.timer.critical { background: #c0392b; animation: pulse .5s infinite; }
+.exam-question-block { margin-bottom: 20px; background: var(--bg); padding: 15px; border-radius: 8px; border-left: 4px solid var(--primary); }
 .exam-question-block h3 { font-size: 1rem; margin-bottom: 10px; color: var(--primary-dark); }
-.exam-textarea {
-width: 100%; min-height: 150px; padding: 10px; border: 1px solid var(--border);
-border-radius: 6px; font-family: inherit; font-size: 0.95rem; resize: vertical;
-}
-.exam-textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(30, 95, 142, 0.1); }
-.result-item {
-background: var(--bg); padding: 15px; border-radius: 8px;
-margin-bottom: 15px; border-left: 4px solid var(--primary);
-}
+.exam-textarea { width: 100%; min-height: 150px; padding: 10px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit; font-size: 0.95rem; resize: vertical; }
+.result-item { background: var(--bg); padding: 15px; border-radius: 8px; margin-bottom: 15px; border-left: 4px solid var(--primary); }
 .result-item h4 { color: var(--primary-dark); margin-bottom: 8px; }
-.result-score {
-display: inline-block; background: var(--primary); color: white;
-padding: 4px 10px; border-radius: 20px; font-weight: bold; margin-bottom: 8px;
-}
-.result-score.high { background: var(--success); }
-.result-score.medium { background: var(--warning); }
-.result-score.low { background: var(--accent); }
+.result-score { display: inline-block; background: var(--primary); color: #fff; padding: 4px 10px; border-radius: 20px; font-weight: bold; margin-bottom: 8px; }
+.result-score.high { background: var(--success); } .result-score.medium { background: var(--warning); } .result-score.low { background: var(--accent); }
 .result-feedback { font-size: 0.9rem; color: #555; margin-bottom: 8px; }
-.result-details { margin-top: 10px; cursor: pointer; }
-.result-details summary { color: var(--primary); font-weight: 600; padding: 5px 0; }
-.result-details div {
-margin-top: 10px; font-size: 0.9rem; color: #444; padding: 10px;
-background: white; border-radius: 6px; border: 1px solid var(--border);
-}
-.total-score {
-text-align: center; font-size: 1.5rem; font-weight: bold;
-color: var(--primary); margin: 20px 0; padding: 15px;
-background: var(--bg); border-radius: 8px;
-}
-.exam-info { text-align: center; margin-bottom: 15px; color: var(--text-light); font-size: 0.95rem; }
-.exam-rules {
-background: var(--bg); padding: 15px; border-radius: 8px;
-margin-bottom: 20px; border-left: 4px solid var(--warning);
-}
+.result-details summary { color: var(--primary); font-weight: 600; padding: 5px 0; cursor: pointer; }
+.result-details div { margin-top: 10px; font-size: 0.9rem; color: #444; padding: 10px; background: #fff; border-radius: 6px; border: 1px solid var(--border); }
+.total-score { text-align: center; font-size: 1.5rem; font-weight: bold; color: var(--primary); margin: 20px 0; padding: 15px; background: var(--bg); border-radius: 8px; }
+.exam-rules { background: var(--bg); padding: 15px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid var(--warning); }
 .exam-rules h4 { color: var(--warning); margin-bottom: 8px; }
 .exam-rules ul { margin-left: 20px; font-size: 0.9rem; }
-.exam-rules li { margin-bottom: 5px; }
-
-@media (max-width: 900px) {
-.layout { flex-direction: column; padding: 10px; }
-aside { width: 100%; position: static; max-height: none; }
-header h1 { font-size: 1.2rem; }
-}
-@media (max-width: 600px) {
-header { padding: 16px 12px; }
-header h1 { font-size: 1.1rem; }
-.exam-content { width: 100%; height: 100%; max-height: 100%; border-radius: 0; padding: 15px; }
-.tickets-grid { grid-template-columns: repeat(4, 1fr); gap: 8px; }
-.ticket-btn { padding: 12px 0; font-size: 0.9rem; }
-.q-number { min-width: 30px; height: 30px; font-size: 0.8rem; }
-.progress { bottom: 10px; right: 10px; padding: 8px 14px; font-size: 0.8rem; }
-.exam-trigger { padding: 10px 20px; font-size: 0.9rem; }
-}
-::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
-.q-card.highlight { border-left-color: var(--warning); box-shadow: 0 0 0 2px var(--warning); }
-.loading { text-align: center; padding: 60px 20px; color: var(--text-light); font-size: 1.1rem; }
+@media (max-width: 900px) { .layout { flex-direction: column; padding: 10px; } aside { width: 100%; position: static; max-height: none; } }
+@media (max-width: 600px) { .exam-content { width: 100%; height: 100%; max-height: 100%; border-radius: 0; } .tickets-grid { grid-template-columns: repeat(4, 1fr); } }
+::-webkit-scrollbar { width: 8px; } ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
 </style>
 </head>
 <body>
 <header>
 <h1>Анатомия и физиология</h1>
-<p>Полный сборник ответов · Специальность 5-04-0911-05 «Сестринское дело»</p>
-<div class="search-bar">
-<input type="text" id="searchInput" placeholder="Поиск по вопросам и ответам...">
+<p>Полный сборник ответов · Специальность «Сестринское дело»</p>
+<div class="controls">
+<div class="search-bar"><input type="text" id="searchInput" placeholder="Поиск по вопросам и ответам..."></div>
+<label for="fileInput" class="btn-pill">📂 Загрузить файл</label>
+<input type="file" id="fileInput" accept=".txt">
+<button id="examBtn" class="btn-pill">🎓 Экзамен</button>
 </div>
-<button id="examBtn" class="exam-trigger">🎓 Экзамен (Проверка)</button>
 </header>
 
 <div class="layout">
-<aside>
-<h3>Разделы</h3>
-<div id="sidebarContent">
-<p style="color:var(--text-light); font-size:0.85rem;">Загрузка разделов...</p>
-</div>
-</aside>
-<main id="mainContent">
-<div class="loading">Загрузка вопросов из файла...</div>
-</main>
+<aside><h3>Разделы</h3><div id="sidebarContent"><p style="color:var(--text-light);font-size:.85rem">Загрузка…</p></div></aside>
+<main id="mainContent"><div class="loading">Загрузка вопросов из файла</div></main>
 </div>
 
 <div class="progress" id="progress">0 / 0</div>
 
-<!-- МОДАЛЬНОЕ ОКНО ЭКЗАМЕНА -->
 <div id="examModal" class="exam-modal">
 <div class="exam-content">
 <button class="exam-close" onclick="closeExam()">×</button>
 <div id="screenSelect" class="exam-screen active">
 <h2>🎓 Экзаменационная проверка</h2>
-<div class="exam-info">Выберите номер билета для сдачи экзамена</div>
-<div class="exam-rules">
-<h4>📋 Правила экзамена:</h4>
-<ul>
-<li>Всего 34 билета, в каждом — 3 случайных вопроса из 102</li>
-<li>Время на выполнение: 30 минут</li>
-<li>Напишите развернутый ответ на каждый вопрос</li>
-<li>Оценка по 10-балльной шкале за каждый вопрос</li>
-<li>После завершения вы получите подробный разбор с эталонными ответами</li>
-</ul>
-</div>
+<div class="exam-rules"><h4>📋 Правила:</h4><ul>
+<li>34 билета, в каждом — 3 случайных вопроса</li><li>Время: 30 минут</li>
+<li>Оценка по 10-балльной шкале за каждый ответ</li><li>После завершения — разбор с эталоном</li>
+</ul></div>
 <div class="tickets-grid" id="ticketsGrid"></div>
 </div>
 <div id="screenExam" class="exam-screen">
 <div class="timer" id="timerDisplay">30:00</div>
 <div id="questionsContainer"></div>
-<button class="btn-primary" onclick="finishExam()">✓ Завершить экзамен и проверить</button>
-<button class="btn-secondary" onclick="closeExam()">✕ Прервать экзамен</button>
+<button class="btn-primary" onclick="finishExam()">✓ Завершить экзамен</button>
+<button class="btn-secondary" onclick="closeExam()">✕ Прервать</button>
 </div>
 <div id="screenResult" class="exam-screen">
-<h2>📊 Результаты экзамена</h2>
+<h2>📊 Результаты</h2>
 <div class="total-score" id="totalScoreDisplay"></div>
 <div id="resultsContainer"></div>
-<button class="btn-primary" onclick="resetExam()">🔄 Вернуться к выбору билетов</button>
+<button class="btn-primary" onclick="resetExam()">🔄 К выбору билетов</button>
 </div>
 </div>
 </div>
 
 <script>
-/* =========================================================
-   1. ПАРСЕР ТЕКСТОВОГО ФАЙЛА
-   Обновлен для чтения вашего файла БЕЗ ИЗМЕНЕНИЙ.
-   Код автоматически находит вопросы по шаблону "1. ", "2. " и т.д.
-   ========================================================= */
+/* ============ 1. ПАРСЕР: понимает ОБА формата файлов ============ */
 function parseQuestions(text) {
-    const questions = [];
-    
-    for (let i = 1; i <= 102; i++) {
-        // Ищем начало вопроса: "i. " в начале строки
-        const regex = new RegExp(`^${i}\\.\\s+(.+?)(?:\\n|$)`, 'm');
-        const match = text.match(regex);
-        
-        if (!match) continue;
-        
-        const title = match[1].trim();
-        
-        // Находим начало СЛЕДУЮЩЕГО вопроса, чтобы корректно вырезать весь ответ
-        const nextNum = i + 1;
-        const nextRegex = new RegExp(`\\n${nextNum}\\.\\s+`, 'm');
-        const nextMatch = text.match(nextRegex);
-        
-        let answer = '';
-        if (nextMatch) {
-            const startIndex = match.index + match[0].length;
-            const endIndex = nextMatch.index;
-            answer = text.substring(startIndex, endIndex).trim();
-        } else {
-            const startIndex = match.index + match[0].length;
-            answer = text.substring(startIndex).trim();
-        }
-        
-        // Динамическое определение раздела по номеру вопроса для удобного бокового меню
-        let section = 'Другое';
-        if (i <= 10) section = '1–10. Введение, цитология, гистология';
-        else if (i <= 20) section = '11–20. Костная и мышечная системы';
-        else if (i <= 30) section = '21–30. Пищеварительная система';
-        else if (i <= 40) section = '31–40. Дыхательная система';
-        else if (i <= 50) section = '41–50. Мочевая и половая системы';
-        else if (i <= 60) section = '51–60. Обмен веществ и эндокринная система';
-        else if (i <= 70) section = '61–70. Кровь и сердечно-сосудистая система';
-        else if (i <= 80) section = '71–80. Сосуды и лимфатическая система';
-        else if (i <= 90) section = '81–90. Нервная система';
-        else section = '91–102. Сенсорные системы, кожа, интегративные';
-
-        const answerHtml = formatAnswer(answer);
-        questions.push({ num: i, title, section, answer, answerHtml });
-    }
-    
-    return questions;
+    return /ВОПРОС\s*\d+/.test(text) ? parseV2(text) : parsePlain(text);
 }
 
+/* Формат A: ВОПРОС N. / Раздел: / Ответ: / [ТАБЛИЦА:...] */
+function parseV2(text) {
+    const qs = [];
+    text.split(/\n-{10,}\n|\n={10,}\n/).forEach(block => {
+        block = block.trim(); if (!block) return;
+        const m = block.match(/^ВОПРОС\s+(\d+)[\.\s]+(.+?)(?:\n|$)/m);
+        if (!m) return;
+        const sec = block.match(/^Раздел:\s*(.+?)$/m);
+        let ans = '';
+        const ai = block.indexOf('Ответ:');
+        if (ai !== -1) ans = block.substring(ai + 6).trim();
+        qs.push({ num: +m[1], title: m[2].trim(), section: sec ? sec[1].trim() : sectionForNum(+m[1]), answer: ans, answerHtml: formatAnswer(ans) });
+    });
+    return qs;
+}
+
+/* Формат B: чистый текст "1. Заголовок", списки • и таблицы через " | " */
+function parsePlain(text) {
+    const lines = text.split(/\r?\n/);
+    const qs = []; let cur = null, expected = 1;
+    const verbRe = /^(Дайте|Охарактеризуйте|Выделите|Систематизируйте|Оцените|Раскройте|Опишите|Назовите)/;
+    for (const raw of lines) {
+        const line = raw.trim();
+        const m = line.match(/^(\d{1,3})\.\s+(.+)$/);
+        if (m && +m[1] === expected && verbRe.test(m[2])) {   // настоящий заголовок вопроса
+            if (cur) finish(cur);
+            cur = { num: expected, title: m[2].trim(), lines: [] };
+            expected++;
+        } else if (cur) cur.lines.push(raw);                  // иначе — часть ответа
+    }
+    if (cur) finish(cur);
+    function finish(q) {
+        q.answer = q.lines.join('\n').trim();
+        q.answerHtml = formatAnswer(q.answer);
+        q.section = sectionForNum(q.num);
+        qs.push(q);
+    }
+    return qs;
+}
+
+function sectionForNum(n) {
+    if (n <= 6) return 'Введение. Клетка и ткани';
+    if (n <= 16) return 'Костная система';
+    if (n <= 24) return 'Мышечная система';
+    if (n <= 36) return 'Пищеварительная система';
+    if (n <= 40) return 'Дыхательная система';
+    if (n <= 43) return 'Мочевая система';
+    if (n <= 48) return 'Половая система';
+    if (n <= 53) return 'Обмен веществ и витамины';
+    if (n <= 59) return 'Эндокринная система';
+    if (n <= 63) return 'Кровь и внутренняя среда';
+    if (n <= 70) return 'Сердечно-сосудистая система';
+    if (n <= 80) return 'Артерии и вены';
+    if (n <= 84) return 'Лимфо- и иммунная системы';
+    if (n <= 93) return 'Нервная система (ЦНС)';
+    if (n <= 98) return 'Нервы и вегетативная НС';
+    if (n <= 101) return 'Органы чувств';
+    return 'Кожа';
+}
+
+/* Общий HTML-форматтер: таблицы (обоих видов), списки • и 1., абзацы */
 function formatAnswer(text) {
     if (!text) return '<p><em>Ответ отсутствует</em></p>';
-
-    // Разбиваем на абзацы по двойному переносу
-    const paragraphs = text.split(/\n\s*\n/);
-    let result = '';
-    
-    paragraphs.forEach(p => {
-        p = p.trim();
-        if (!p) return;
-        
-        if (p.startsWith('<table')) {
-            result += p;
-        } else {
-            const lines = p.split('\n').map(l => l.trim()).filter(l => l);
-            // Проверяем, является ли блок списком (•, -, * или 1. 2. и т.д.)
-            const isList = lines.length > 1 && lines.every(l => /^[\-\*\•]\s/.test(l) || /^\d+[\.\)]\s/.test(l));
-            
-            if (isList) {
-                const isOrdered = /^\d+[\.\)]\s/.test(lines[0]);
-                const tag = isOrdered ? 'ol' : 'ul';
-                const items = lines.map(l => {
-                    const clean = l.replace(/^[\-\*\•]\s+|^\d+[\.\)]\s+/, '');
-                    return `<li>${escapeHtml(clean)}</li>`;
-                }).join('');
-                result += `<${tag}>${items}</${tag}>`;
-            } else {
-                result += `<p>${escapeHtml(p).replace(/\n/g, '<br>')}</p>`;
-            }
-        }
+    const tokens = [];
+    text = text.replace(/\[ТАБЛИЦА:\s*([^\]]*)\]([\s\S]*?)\[КОНЕЦ ТАБЛИЦЫ\]/g, (m, t, b) => {
+        tokens.push(buildTable(t.trim(), b)); return '\u0001' + (tokens.length - 1) + '\u0001';
     });
-    return result;
+    const lines = text.split(/\r?\n/);
+    let out = '', i = 0;
+    while (i < lines.length) {
+        const line = lines[i].trim();
+        if (!line) { i++; continue; }
+        const tok = line.match(/^\u0001(\d+)\u0001$/);
+        if (tok) { out += tokens[+tok[1]]; i++; continue; }
+        if (line.includes('|')) {                       // таблица без маркеров (формат B)
+            const rows = [];
+            while (i < lines.length && lines[i].trim().includes('|')) { rows.push(lines[i].trim()); i++; }
+            out += buildTable('', rows.join('\n')); continue;
+        }
+        if (/^([•\-\*]|\d{1,2}[\.\)])\s/.test(line)) {  // список
+            const ordered = /^\d{1,2}[\.\)]\s/.test(line), items = [];
+            while (i < lines.length) {
+                const l = lines[i].trim(), mm = l.match(/^([•\-\*]|\d{1,2}[\.\)])\s+(.*)$/);
+                if (!mm) break; items.push(mm[2]); i++;
+            }
+            const tag = ordered ? 'ol' : 'ul';
+            out += `<${tag}>` + items.map(t => `<li>${escapeHtml(t)}</li>`).join('') + `</${tag}>`; continue;
+        }
+        const para = [line]; i++;                       // абзац
+        while (i < lines.length) {
+            const l = lines[i].trim();
+            if (!l || /^\u0001\d+\u0001$/.test(l) || l.includes('|') || /^([•\-\*]|\d{1,2}[\.\)])\s/.test(l)) break;
+            para.push(l); i++;
+        }
+        out += `<p>${escapeHtml(para.join('\n')).replace(/\n/g, '<br>')}</p>`;
+    }
+    return out;
 }
 
-function escapeHtml(str) {
-    const div = document.createElement('div');
-    div.textContent = str;
-    return div.innerHTML;
+function buildTable(title, body) {
+    const rows = body.split('\n').map(l => l.trim()).filter(l => l);
+    if (!rows.length) return '';
+    let html = '<table>';
+    if (title) html += `<caption style="caption-side:top;text-align:left;font-weight:600;color:var(--primary-dark);padding:6px 0;font-size:.9rem">${escapeHtml(title)}</caption>`;
+    html += '<thead><tr>' + rows[0].split('|').map(c => `<th>${escapeHtml(c.trim())}</th>`).join('') + '</tr></thead><tbody>';
+    for (let r = 1; r < rows.length; r++)
+        html += '<tr>' + rows[r].split('|').map(c => `<td>${escapeHtml(c.trim())}</td>`).join('') + '</tr>';
+    return html + '</tbody></table>';
+}
+function escapeHtml(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+/* ============ 2. АВТОЗАГРУЗКА: перебор имён файлов ============ */
+const FILE_CANDIDATES = [
+    'anatomy_physiology_102_answers.txt',
+    'otvety_anatomiya_102_voprosa-v2.txt',
+    'questions.txt', 'test.txt'
+];
+
+async function loadQuestions() {
+    for (const name of FILE_CANDIDATES) {
+        try {
+            const res = await fetch('./' + name);
+            if (!res.ok) continue;
+            const text = await res.text();
+            if (!text.trim()) continue;
+            const qs = parseQuestions(text);
+            if (qs.length > 0) { renderAll(qs); return; }
+        } catch (e) { /* пробуем следующее имя */ }
+    }
+    document.getElementById('mainContent').innerHTML = `
+        <div class="err-box">
+            <h3>⚠️ Файл с вопросами не найден</h3>
+            <p>Сайт искал файлы: <code>${FILE_CANDIDATES.join('</code>, <code>')}</code></p>
+            <p style="margin-top:10px"><strong>Решение:</strong> загрузите ваш .txt-файл в корень репозитория
+            GitHub с одним из этих имён (точно, с учётом регистра) и дождитесь окончания сборки Pages,
+            либо нажмите «📂 Загрузить файл» выше.</p>
+        </div>`;
 }
 
-/* =========================================================
-   2. РЕНДЕРИНГ СТРАНИЦЫ
-   ========================================================= */
+/* ============ 3. РЕНДЕР + ПОИСК ============ */
 let allQuestions = [];
-let sectionsMap = {};
-
 function renderAll(questions) {
     allQuestions = questions;
-    const main = document.getElementById('mainContent');
-    const sidebar = document.getElementById('sidebarContent');
-    main.innerHTML = '';
-    sidebar.innerHTML = '';
-    sectionsMap = {};
-
-    if (questions.length === 0) {
-        main.innerHTML = '<div class="loading" style="color:var(--accent);">В файле не найдено вопросов. Проверьте формат.</div>';
-        return;
-    }
-
-    let sectionCounter = 1;
-    questions.forEach(q => {
-        const sec = q.section || 'Без раздела';
-        if (!sectionsMap[sec]) {
-            sectionsMap[sec] = { id: 's' + sectionCounter++, name: sec, questions: [] };
-        }
-        sectionsMap[sec].questions.push(q);
-    });
-
-    // Боковое меню
-    Object.values(sectionsMap).forEach(sec => {
-        const a = document.createElement('a');
-        a.href = '#' + sec.id;
-        const range = sec.questions.length > 1
-            ? ` (${sec.questions[0].num}–${sec.questions[sec.questions.length-1].num})`
-            : ` (${sec.questions[0].num})`;
-        a.textContent = sec.name + range;
+    const main = document.getElementById('mainContent'), sidebar = document.getElementById('sidebarContent');
+    main.innerHTML = ''; sidebar.innerHTML = '';
+    if (!questions.length) { main.innerHTML = '<div class="loading">Вопросы не найдены — проверьте формат файла.</div>'; return; }
+    const map = {}; let c = 1;
+    questions.forEach(q => { (map[q.section] = map[q.section] || { id: 's' + c++, name: q.section, qs: [] }).qs.push(q); });
+    Object.values(map).forEach(sec => {
+        const a = document.createElement('a'); a.href = '#' + sec.id;
+        a.textContent = `${sec.name} (${sec.qs[0].num}–${sec.qs[sec.qs.length - 1].num})`;
         sidebar.appendChild(a);
-    });
-
-    // Основной контент
-    Object.values(sectionsMap).forEach(sec => {
-        const secTitle = document.createElement('div');
-        secTitle.className = 'section-title';
-        secTitle.id = sec.id;
-        secTitle.textContent = `${sec.name}`;
-        main.appendChild(secTitle);
-
-        sec.questions.forEach(q => {
-            const card = document.createElement('div');
-            card.className = 'q-card';
-            card.dataset.num = q.num;
-            card.innerHTML = `
-                <div class="q-header">
-                    <span class="q-number">${q.num}</span>
-                    <span class="q-title">${escapeHtml(q.title)}</span>
-                    <span class="q-toggle">+</span>
-                </div>
-                <div class="q-answer">${q.answerHtml}</div>
-            `;
+        const t = document.createElement('div'); t.className = 'section-title'; t.id = sec.id; t.textContent = a.textContent;
+        main.appendChild(t);
+        sec.qs.forEach(q => {
+            const card = document.createElement('div'); card.className = 'q-card';
+            card.innerHTML = `<div class="q-header"><span class="q-number">${q.num}</span><span class="q-title">${escapeHtml(q.title)}</span><span class="q-toggle">+</span></div><div class="q-answer">${q.answerHtml}</div>`;
             main.appendChild(card);
         });
     });
-
     document.getElementById('progress').textContent = `${questions.length} / ${questions.length}`;
-    attachHandlers();
-    addDataLabels();
-}
-
-function attachHandlers() {
-    document.querySelectorAll('.q-header').forEach(h => {
-        h.addEventListener('click', () => h.parentElement.classList.toggle('open'));
+    document.querySelectorAll('.q-header').forEach(h => h.onclick = () => h.parentElement.classList.toggle('open'));
+    document.querySelectorAll('.q-answer table').forEach(tb => {
+        const hs = [...tb.querySelectorAll('thead th')].map(th => th.textContent.trim());
+        tb.querySelectorAll('tbody tr').forEach(r => r.querySelectorAll('td').forEach((td, i) => hs[i] && td.setAttribute('data-label', hs[i])));
     });
 }
 
-function addDataLabels() {
-    document.querySelectorAll('.q-answer table').forEach(table => {
-        const headers = [];
-        table.querySelectorAll('thead th').forEach(th => headers.push(th.textContent.trim()));
-        table.querySelectorAll('tbody tr').forEach(row => {
-            row.querySelectorAll('td').forEach((cell, i) => {
-                if (headers[i]) cell.setAttribute('data-label', headers[i]);
-            });
-        });
-    });
-}
-
-/* =========================================================
-   3. ПОИСК
-   ========================================================= */
-document.getElementById('searchInput').addEventListener('input', (e) => {
+document.getElementById('searchInput').addEventListener('input', e => {
     const q = e.target.value.toLowerCase().trim();
-    const cards = document.querySelectorAll('.q-card');
-    const sections = document.querySelectorAll('.section-title');
-
-    cards.forEach(card => {
-        const text = card.textContent.toLowerCase();
-        if (!q || text.includes(q)) {
-            card.style.display = '';
-            if (q !== '' && text.includes(q)) card.classList.add('open');
-            else card.classList.remove('open');
-        } else {
-            card.style.display = 'none';
-        }
+    document.querySelectorAll('.q-card').forEach(card => {
+        const hit = card.textContent.toLowerCase().includes(q);
+        card.style.display = hit ? '' : 'none';
+        card.classList.toggle('open', !!q && hit);
     });
-
-    sections.forEach(sec => {
-        let next = sec.nextElementSibling;
-        let hasVisible = false;
-        while (next && !next.classList.contains('section-title')) {
-            if (next.classList.contains('q-card') && next.style.display !== 'none') hasVisible = true;
-            next = next.nextElementSibling;
-        }
-        sec.style.display = hasVisible ? '' : 'none';
+    document.querySelectorAll('.section-title').forEach(sec => {
+        let n = sec.nextElementSibling, vis = false;
+        while (n && !n.classList.contains('section-title')) { if (n.classList.contains('q-card') && n.style.display !== 'none') vis = true; n = n.nextElementSibling; }
+        sec.style.display = vis ? '' : 'none';
     });
 });
 
-/* =========================================================
-   4. ЗАГРУЗКА ФАЙЛА ЧЕРЕЗ FETCH (АВТОМАТИЧЕСКИ)
-   ========================================================= */
-const FILE_NAME = 'anatomy_physiology_102_answers.txt';
+document.getElementById('fileInput').addEventListener('change', e => {
+    const f = e.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = ev => renderAll(parseQuestions(ev.target.result));
+    r.readAsText(f, 'UTF-8');
+});
 
-async function loadQuestions() {
-    try {
-        const response = await fetch(FILE_NAME);
-        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-        const text = await response.text();
-        const questions = parseQuestions(text);
-        renderAll(questions);
-    } catch (error) {
-        console.error('Ошибка загрузки файла:', error);
-        document.getElementById('mainContent').innerHTML = `
-            <div style="background:#ffebee; color:#c62828; padding:25px; border-radius:12px; text-align:center; border-left:5px solid #e53935; margin:20px;">
-                <h3>⚠️ Ошибка загрузки файла</h3>
-                <p>Не удалось загрузить <strong>${FILE_NAME}</strong>.</p>
-                <p style="font-size:0.9rem; margin-top:10px;">
-                    Убедитесь, что файл лежит в той же папке, что и этот HTML-файл.<br>
-                    Если вы открываете файл локально (через <code>file://</code>), браузер может блокировать загрузку из соображений безопасности (CORS).<br>
-                    <strong>Решение:</strong> Загрузите оба файла на GitHub Pages или используйте локальный сервер (например, расширение Live Server в VS Code).
-                </p>
-            </div>
-        `;
-    }
-}
-
-window.addEventListener('DOMContentLoaded', loadQuestions);
-
-/* =========================================================
-   5. ЛОГИКА ЭКЗАМЕНА
-   ========================================================= */
-let currentTicketQuestions = [];
-let timerInterval;
-let timeLeft = 1800;
-
-function initTickets() {
-    const grid = document.getElementById('ticketsGrid');
-    grid.innerHTML = '';
-    for (let i = 1; i <= 34; i++) {
-        const btn = document.createElement('button');
-        btn.className = 'ticket-btn';
-        btn.textContent = `Билет ${i}`;
-        btn.onclick = () => startExam(i);
-        grid.appendChild(btn);
-    }
-}
-
+/* ============ 4. ЭКЗАМЕН ============ */
+let curQ = [], timer, timeLeft = 1800;
 function openExam() {
-    if (allQuestions.length === 0) {
-        alert('Сначала дождитесь загрузки вопросов из файла!');
-        return;
-    }
-    document.getElementById('examModal').classList.add('active');
-    document.getElementById('screenSelect').classList.add('active');
-    document.getElementById('screenExam').classList.remove('active');
-    document.getElementById('screenResult').classList.remove('active');
-    initTickets();
+    if (!allQuestions.length) { alert('Сначала дождитесь загрузки вопросов!'); return; }
+    const g = document.getElementById('ticketsGrid'); g.innerHTML = '';
+    for (let i = 1; i <= 34; i++) { const b = document.createElement('button'); b.className = 'ticket-btn'; b.textContent = 'Билет ' + i; b.onclick = () => startExam(i); g.appendChild(b); }
+    document.getElementById('examModal').classList.add('active'); showScreen('screenSelect');
 }
-
-function closeExam() {
-    document.getElementById('examModal').classList.remove('active');
-    clearInterval(timerInterval);
-}
-
+function closeExam() { document.getElementById('examModal').classList.remove('active'); clearInterval(timer); }
+function showScreen(id) { ['screenSelect','screenExam','screenResult'].forEach(s => document.getElementById(s).classList.toggle('active', s === id)); }
 document.getElementById('examBtn').onclick = openExam;
 
-function startExam(ticketNum) {
-    const shuffled = [...allQuestions].sort(() => 0.5 - Math.random());
-    currentTicketQuestions = shuffled.slice(0, 3);
-
-    const container = document.getElementById('questionsContainer');
-    container.innerHTML = `<h3 style="text-align:center; margin-bottom:20px;">📝 Билет №${ticketNum}</h3>`;
-    currentTicketQuestions.forEach((q, idx) => {
-        const div = document.createElement('div');
-        div.className = 'exam-question-block';
-        div.innerHTML = `
-            <h3>Вопрос ${idx + 1}: ${escapeHtml(q.title)}</h3>
-            <textarea class="exam-textarea" id="answer-${idx}" placeholder="Напишите ваш развернутый ответ здесь..."></textarea>
-        `;
-        container.appendChild(div);
+function startExam(n) {
+    curQ = [...allQuestions].sort(() => 0.5 - Math.random()).slice(0, 3);
+    const c = document.getElementById('questionsContainer');
+    c.innerHTML = `<h3 style="text-align:center;margin-bottom:20px">📝 Билет №${n}</h3>`;
+    curQ.forEach((q, i) => {
+        const d = document.createElement('div'); d.className = 'exam-question-block';
+        d.innerHTML = `<h3>Вопрос ${i + 1}: ${escapeHtml(q.title)}</h3><textarea class="exam-textarea" id="answer-${i}" placeholder="Ваш развернутый ответ..."></textarea>`;
+        c.appendChild(d);
     });
-
-    document.getElementById('screenSelect').classList.remove('active');
-    document.getElementById('screenExam').classList.add('active');
-
-    timeLeft = 1800;
-    updateTimerDisplay();
-    clearInterval(timerInterval);
-    timerInterval = setInterval(() => {
-        timeLeft--;
-        updateTimerDisplay();
-        if (timeLeft <= 0) {
-            finishExam();
-        }
-    }, 1000);
+    showScreen('screenExam');
+    timeLeft = 1800; tick(); clearInterval(timer); timer = setInterval(() => { timeLeft--; tick(); if (timeLeft <= 0) finishExam(); }, 1000);
 }
-
-function updateTimerDisplay() {
-    const m = Math.floor(timeLeft / 60);
-    const s = timeLeft % 60;
-    const display = document.getElementById('timerDisplay');
-    display.textContent = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
-    display.classList.remove('warning', 'critical');
-    if (timeLeft < 60) {
-        display.classList.add('critical');
-    } else if (timeLeft < 300) {
-        display.classList.add('warning');
-    }
+function tick() {
+    const d = document.getElementById('timerDisplay');
+    d.textContent = `${String(Math.floor(timeLeft / 60)).padStart(2,'0')}:${String(timeLeft % 60).padStart(2,'0')}`;
+    d.className = 'timer' + (timeLeft < 60 ? ' critical' : timeLeft < 300 ? ' warning' : '');
 }
-
 function finishExam() {
-    clearInterval(timerInterval);
-    document.getElementById('screenExam').classList.remove('active');
-    document.getElementById('screenResult').classList.add('active');
-
-    const resultsContainer = document.getElementById('resultsContainer');
-    resultsContainer.innerHTML = '';
-    let totalScore = 0;
-
-    currentTicketQuestions.forEach((q, idx) => {
-        const userAnswer = document.getElementById(`answer-${idx}`).value.trim();
-        const modelAnswer = q.answer;
-        let score = 0;
-        let feedback = '';
-
-        if (!userAnswer) {
-            score = 0;
-            feedback = '❌ Ответ отсутствует. Необходимо написать развернутый ответ.';
-        } else {
-            const words = userAnswer.split(/\s+/).length;
-            const keywords = extractKeywords(modelAnswer);
-            const matches = keywords.filter(k => userAnswer.toLowerCase().includes(k.toLowerCase()));
-            const matchPercent = keywords.length > 0 ? matches.length / keywords.length : 0;
-
-            if (words < 10) {
-                score = 2;
-                feedback = '⚠️ Слишком кратко. Раскройте тему подробнее, используйте медицинские термины.';
-            } else if (matchPercent > 0.6 && words > 50) {
-                score = 10;
-                feedback = '✅ Отличный ответ! Затронуты все ключевые аспекты темы.';
-            } else if (matchPercent > 0.4 && words > 30) {
-                score = 8;
-                feedback = '👍 Хороший ответ, но упущены некоторые важные детали.';
-            } else if (matchPercent > 0.2) {
-                score = 6;
-                feedback = '📝 Ответ поверхностный. Добавьте больше конкретики и медицинских терминов.';
-            } else {
-                score = 4;
-                feedback = '⚠️ Ответ содержит неточности или не раскрывает тему.';
-            }
+    clearInterval(timer); showScreen('screenResult');
+    const rc = document.getElementById('resultsContainer'); rc.innerHTML = ''; let total = 0;
+    curQ.forEach((q, i) => {
+        const ua = document.getElementById('answer-' + i).value.trim();
+        let score = 0, fb;
+        if (!ua) { score = 0; fb = '❌ Ответ отсутствует.'; }
+        else {
+            const w = ua.split(/\s+/).length, kw = extractKeywords(q.answer);
+            const mp = kw.length ? kw.filter(k => ua.toLowerCase().includes(k.toLowerCase())).length / kw.length : 0;
+            if (w < 10) { score = 2; fb = '⚠️ Слишком кратко.'; }
+            else if (mp > .6 && w > 50) { score = 10; fb = '✅ Отличный ответ!'; }
+            else if (mp > .4 && w > 30) { score = 8; fb = '👍 Хороший ответ.'; }
+            else if (mp > .2) { score = 6; fb = '📝 Поверхностно.'; }
+            else { score = 4; fb = '⚠️ Есть неточности.'; }
         }
-
-        totalScore += score;
-        const resDiv = document.createElement('div');
-        resDiv.className = 'result-item';
-        let scoreClass = '';
-        if (score >= 8) scoreClass = 'high';
-        else if (score >= 5) scoreClass = 'medium';
-        else scoreClass = 'low';
-
-        resDiv.innerHTML = `
-            <h4>Вопрос ${idx + 1}: ${escapeHtml(q.title)}</h4>
-            <div class="result-score ${scoreClass}">Оценка: ${score}/10</div>
-            <div class="result-feedback"><strong>Комментарий:</strong> ${feedback}</div>
-            <div class="result-feedback"><strong>Объем ответа:</strong> ${userAnswer ? userAnswer.split(/\s+/).length : 0} слов</div>
-            <details class="result-details">
-                <summary>📖 Показать эталонный ответ</summary>
-                <div>${modelAnswer}</div>
-            </details>
-        `;
-        resultsContainer.appendChild(resDiv);
+        total += score;
+        const cls = score >= 8 ? 'high' : score >= 5 ? 'medium' : 'low';
+        const d = document.createElement('div'); d.className = 'result-item';
+        d.innerHTML = `<h4>Вопрос ${i + 1}: ${escapeHtml(q.title)}</h4>
+            <div class="result-score ${cls}">Оценка: ${score}/10</div>
+            <div class="result-feedback"><b>Комментарий:</b> ${fb}</div>
+            <div class="result-feedback"><b>Объём:</b> ${ua ? ua.split(/\s+/).length : 0} слов</div>
+            <details class="result-details"><summary>📖 Эталонный ответ</summary><div>${q.answerHtml}</div></details>`;
+        rc.appendChild(d);
     });
-
-    const maxScore = 30;
-    const percentage = Math.round((totalScore / maxScore) * 100);
-    let grade = '';
-    if (percentage >= 90) grade = 'Отлично 🏆';
-    else if (percentage >= 75) grade = 'Хорошо 👍';
-    else if (percentage >= 60) grade = 'Удовлетворительно 📝';
-    else grade = 'Неудовлетворительно ❌';
-
-    document.getElementById('totalScoreDisplay').innerHTML = `
-        Итоговый балл: ${totalScore} / ${maxScore} (${percentage}%)<br>
-        <span style="font-size:1.2rem; margin-top:10px; display:block;">${grade}</span>
-    `;
+    const pct = Math.round(total / 30 * 100);
+    const grade = pct >= 90 ? 'Отлично 🏆' : pct >= 75 ? 'Хорошо 👍' : pct >= 60 ? 'Удовлетворительно 📝' : 'Неудовлетворительно ❌';
+    document.getElementById('totalScoreDisplay').innerHTML = `Итог: ${total} / 30 (${pct}%)<br><span style="font-size:1.2rem">${grade}</span>`;
 }
-
-function resetExam() {
-    document.getElementById('screenResult').classList.remove('active');
-    document.getElementById('screenSelect').classList.add('active');
-}
-
+function resetExam() { showScreen('screenSelect'); }
 function extractKeywords(html) {
-    const tempDiv = document.createElement('div');
-    tempDiv.innerHTML = html;
-    const text = tempDiv.innerText || tempDiv.textContent;
-    return text.match(/[а-яА-ЯёЁ]{5,}/g) || [];
+    const t = document.createElement('div'); t.innerHTML = html;
+    return (t.innerText || '').match(/[а-яА-ЯёЁ]{5,}/g) || [];
 }
+document.getElementById('examModal').addEventListener('click', e => { if (e.target.id === 'examModal') closeExam(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeExam(); });
 
-document.getElementById('examModal').addEventListener('click', (e) => {
-    if (e.target === document.getElementById('examModal')) {
-        closeExam();
-    }
-});
-
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-        closeExam();
-    }
-});
+window.addEventListener('DOMContentLoaded', loadQuestions);
 </script>
 </body>
 </html>
