@@ -150,7 +150,6 @@ box-shadow: 0 4px 12px rgba(0,0,0,0.25); z-index: 50; transition: transform 0.2s
 }
 .progress:hover { transform: scale(1.05); }
 
-/* ЭКЗАМЕН */
 .exam-modal {
 display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
 background: rgba(0,0,0,0.85); z-index: 1000;
@@ -299,11 +298,11 @@ header h1 { font-size: 1.1rem; }
 <div class="exam-rules">
 <h4>📋 Правила экзамена:</h4>
 <ul>
-<li>Всего 34 билета, в каждом — 3 случайных вопроса</li>
+<li>Всего 34 билета, в каждом — 3 случайных вопроса из 102</li>
 <li>Время на выполнение: 30 минут</li>
 <li>Напишите развернутый ответ на каждый вопрос</li>
 <li>Оценка по 10-балльной шкале за каждый вопрос</li>
-<li>После завершения — подробный разбор с эталонными ответами</li>
+<li>После завершения вы получите подробный разбор с эталонными ответами</li>
 </ul>
 </div>
 <div class="tickets-grid" id="ticketsGrid"></div>
@@ -311,7 +310,7 @@ header h1 { font-size: 1.1rem; }
 <div id="screenExam" class="exam-screen">
 <div class="timer" id="timerDisplay">30:00</div>
 <div id="questionsContainer"></div>
-<button class="btn-primary" onclick="finishExam()">✓ Завершить экзамен</button>
+<button class="btn-primary" onclick="finishExam()">✓ Завершить экзамен и проверить</button>
 <button class="btn-secondary" onclick="closeExam()">✕ Прервать экзамен</button>
 </div>
 <div id="screenResult" class="exam-screen">
@@ -326,58 +325,74 @@ header h1 { font-size: 1.1rem; }
 <script>
 /* =========================================================
    1. ПАРСЕР ТЕКСТОВОГО ФАЙЛА
+   Обновлен для чтения вашего файла БЕЗ ИЗМЕНЕНИЙ.
+   Код автоматически находит вопросы по шаблону "1. ", "2. " и т.д.
    ========================================================= */
 function parseQuestions(text) {
     const questions = [];
-    const blocks = text.split(/\n-{10,}\n|\n={10,}\n/);
-
-    blocks.forEach(block => {
-        block = block.trim();
-        if (!block) return;
-
-        const qMatch = block.match(/^ВОПРОС\s+(\d+)[\.\s]+(.+?)(?:\n|$)/m);
-        if (!qMatch) return;
-
-        const num = parseInt(qMatch[1]);
-        const title = qMatch[2].trim();
-
-        let section = '';
-        const secMatch = block.match(/^Раздел:\s*(.+?)$/m);
-        if (secMatch) section = secMatch[1].trim();
-
+    
+    for (let i = 1; i <= 102; i++) {
+        // Ищем начало вопроса: "i. " в начале строки
+        const regex = new RegExp(`^${i}\\.\\s+(.+?)(?:\\n|$)`, 'm');
+        const match = text.match(regex);
+        
+        if (!match) continue;
+        
+        const title = match[1].trim();
+        
+        // Находим начало СЛЕДУЮЩЕГО вопроса, чтобы корректно вырезать весь ответ
+        const nextNum = i + 1;
+        const nextRegex = new RegExp(`\\n${nextNum}\\.\\s+`, 'm');
+        const nextMatch = text.match(nextRegex);
+        
         let answer = '';
-        const ansIdx = block.indexOf('Ответ:');
-        if (ansIdx !== -1) {
-            answer = block.substring(ansIdx + 'Ответ:'.length).trim();
+        if (nextMatch) {
+            const startIndex = match.index + match[0].length;
+            const endIndex = nextMatch.index;
+            answer = text.substring(startIndex, endIndex).trim();
         } else {
-            answer = block.substring(qMatch[0].length).trim();
-            if (secMatch) answer = answer.replace(/^Раздел:.*?\n/, '').trim();
+            const startIndex = match.index + match[0].length;
+            answer = text.substring(startIndex).trim();
         }
+        
+        // Динамическое определение раздела по номеру вопроса для удобного бокового меню
+        let section = 'Другое';
+        if (i <= 10) section = '1–10. Введение, цитология, гистология';
+        else if (i <= 20) section = '11–20. Костная и мышечная системы';
+        else if (i <= 30) section = '21–30. Пищеварительная система';
+        else if (i <= 40) section = '31–40. Дыхательная система';
+        else if (i <= 50) section = '41–50. Мочевая и половая системы';
+        else if (i <= 60) section = '51–60. Обмен веществ и эндокринная система';
+        else if (i <= 70) section = '61–70. Кровь и сердечно-сосудистая система';
+        else if (i <= 80) section = '71–80. Сосуды и лимфатическая система';
+        else if (i <= 90) section = '81–90. Нервная система';
+        else section = '91–102. Сенсорные системы, кожа, интегративные';
 
         const answerHtml = formatAnswer(answer);
-        questions.push({ num, title, section, answer, answerHtml });
-    });
-
+        questions.push({ num: i, title, section, answer, answerHtml });
+    }
+    
     return questions;
 }
 
 function formatAnswer(text) {
     if (!text) return '<p><em>Ответ отсутствует</em></p>';
 
-    let html = text.replace(/\[ТАБЛИЦА:\s*([^\]]+)\]([\s\S]*?)\[КОНЕЦ ТАБЛИЦЫ\]/g, (match, title, body) => {
-        return buildTable(title.trim(), body);
-    });
-
-    const paragraphs = html.split(/\n\s*\n/);
+    // Разбиваем на абзацы по двойному переносу
+    const paragraphs = text.split(/\n\s*\n/);
     let result = '';
+    
     paragraphs.forEach(p => {
         p = p.trim();
         if (!p) return;
+        
         if (p.startsWith('<table')) {
             result += p;
         } else {
             const lines = p.split('\n').map(l => l.trim()).filter(l => l);
+            // Проверяем, является ли блок списком (•, -, * или 1. 2. и т.д.)
             const isList = lines.length > 1 && lines.every(l => /^[\-\*\•]\s/.test(l) || /^\d+[\.\)]\s/.test(l));
+            
             if (isList) {
                 const isOrdered = /^\d+[\.\)]\s/.test(lines[0]);
                 const tag = isOrdered ? 'ol' : 'ul';
@@ -392,25 +407,6 @@ function formatAnswer(text) {
         }
     });
     return result;
-}
-
-function buildTable(title, body) {
-    const lines = body.split('\n').map(l => l.trim()).filter(l => l);
-    if (lines.length === 0) return '';
-    let html = '<table>';
-    html += `<caption style="caption-side:top; text-align:left; font-weight:600; color:var(--primary-dark); padding:6px 0; font-size:0.9rem;">${escapeHtml(title)}</caption>`;
-    const headers = lines[0].split('|').map(c => c.trim());
-    html += '<thead><tr>';
-    headers.forEach(h => { html += `<th>${escapeHtml(h)}</th>`; });
-    html += '</tr></thead><tbody>';
-    for (let i = 1; i < lines.length; i++) {
-        const cells = lines[i].split('|').map(c => c.trim());
-        html += '<tr>';
-        cells.forEach(c => { html += `<td>${escapeHtml(c)}</td>`; });
-        html += '</tr>';
-    }
-    html += '</tbody></table>';
-    return html;
 }
 
 function escapeHtml(str) {
@@ -447,19 +443,23 @@ function renderAll(questions) {
         sectionsMap[sec].questions.push(q);
     });
 
+    // Боковое меню
     Object.values(sectionsMap).forEach(sec => {
         const a = document.createElement('a');
         a.href = '#' + sec.id;
-        const range = sec.questions.length > 1 ? ` (${sec.questions[0].num}–${sec.questions[sec.questions.length-1].num})` : ` (${sec.questions[0].num})`;
+        const range = sec.questions.length > 1
+            ? ` (${sec.questions[0].num}–${sec.questions[sec.questions.length-1].num})`
+            : ` (${sec.questions[0].num})`;
         a.textContent = sec.name + range;
         sidebar.appendChild(a);
     });
 
+    // Основной контент
     Object.values(sectionsMap).forEach(sec => {
         const secTitle = document.createElement('div');
         secTitle.className = 'section-title';
         secTitle.id = sec.id;
-        secTitle.textContent = `${sec.name} (Вопросы ${sec.questions[0].num}–${sec.questions[sec.questions.length-1].num})`;
+        secTitle.textContent = `${sec.name}`;
         main.appendChild(secTitle);
 
         sec.questions.forEach(q => {
@@ -513,7 +513,7 @@ document.getElementById('searchInput').addEventListener('input', (e) => {
         const text = card.textContent.toLowerCase();
         if (!q || text.includes(q)) {
             card.style.display = '';
-            if (q && text.includes(q)) card.classList.add('open');
+            if (q !== '' && text.includes(q)) card.classList.add('open');
             else card.classList.remove('open');
         } else {
             card.style.display = 'none';
@@ -534,7 +534,7 @@ document.getElementById('searchInput').addEventListener('input', (e) => {
 /* =========================================================
    4. ЗАГРУЗКА ФАЙЛА ЧЕРЕЗ FETCH (АВТОМАТИЧЕСКИ)
    ========================================================= */
-const FILE_NAME = 'otvety_anatomiya_102_voprosa-v2.txt';
+const FILE_NAME = 'anatomy_physiology_102_answers.txt';
 
 async function loadQuestions() {
     try {
@@ -610,7 +610,7 @@ function startExam(ticketNum) {
         div.className = 'exam-question-block';
         div.innerHTML = `
             <h3>Вопрос ${idx + 1}: ${escapeHtml(q.title)}</h3>
-            <textarea class="exam-textarea" id="answer-${idx}" placeholder="Напишите ваш развернутый ответ..."></textarea>
+            <textarea class="exam-textarea" id="answer-${idx}" placeholder="Напишите ваш развернутый ответ здесь..."></textarea>
         `;
         container.appendChild(div);
     });
@@ -624,18 +624,23 @@ function startExam(ticketNum) {
     timerInterval = setInterval(() => {
         timeLeft--;
         updateTimerDisplay();
-        if (timeLeft <= 0) finishExam();
+        if (timeLeft <= 0) {
+            finishExam();
+        }
     }, 1000);
 }
 
 function updateTimerDisplay() {
     const m = Math.floor(timeLeft / 60);
     const s = timeLeft % 60;
-    const d = document.getElementById('timerDisplay');
-    d.textContent = `${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
-    d.classList.remove('warning', 'critical');
-    if (timeLeft < 60) d.classList.add('critical');
-    else if (timeLeft < 300) d.classList.add('warning');
+    const display = document.getElementById('timerDisplay');
+    display.textContent = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+    display.classList.remove('warning', 'critical');
+    if (timeLeft < 60) {
+        display.classList.add('critical');
+    } else if (timeLeft < 300) {
+        display.classList.add('warning');
+    }
 }
 
 function finishExam() {
@@ -649,36 +654,53 @@ function finishExam() {
 
     currentTicketQuestions.forEach((q, idx) => {
         const userAnswer = document.getElementById(`answer-${idx}`).value.trim();
-        let score = 0, feedback = '';
+        const modelAnswer = q.answer;
+        let score = 0;
+        let feedback = '';
 
         if (!userAnswer) {
             score = 0;
-            feedback = '❌ Ответ отсутствует.';
+            feedback = '❌ Ответ отсутствует. Необходимо написать развернутый ответ.';
         } else {
             const words = userAnswer.split(/\s+/).length;
-            const keywords = extractKeywords(q.answer);
+            const keywords = extractKeywords(modelAnswer);
             const matches = keywords.filter(k => userAnswer.toLowerCase().includes(k.toLowerCase()));
             const matchPercent = keywords.length > 0 ? matches.length / keywords.length : 0;
 
-            if (words < 10) { score = 2; feedback = '⚠️ Слишком кратко.'; }
-            else if (matchPercent > 0.6 && words > 50) { score = 10; feedback = '✅ Отличный ответ!'; }
-            else if (matchPercent > 0.4 && words > 30) { score = 8; feedback = '👍 Хороший ответ.'; }
-            else if (matchPercent > 0.2) { score = 6; feedback = '📝 Ответ поверхностный.'; }
-            else { score = 4; feedback = '⚠️ Ответ содержит неточности.'; }
+            if (words < 10) {
+                score = 2;
+                feedback = '⚠️ Слишком кратко. Раскройте тему подробнее, используйте медицинские термины.';
+            } else if (matchPercent > 0.6 && words > 50) {
+                score = 10;
+                feedback = '✅ Отличный ответ! Затронуты все ключевые аспекты темы.';
+            } else if (matchPercent > 0.4 && words > 30) {
+                score = 8;
+                feedback = '👍 Хороший ответ, но упущены некоторые важные детали.';
+            } else if (matchPercent > 0.2) {
+                score = 6;
+                feedback = '📝 Ответ поверхностный. Добавьте больше конкретики и медицинских терминов.';
+            } else {
+                score = 4;
+                feedback = '⚠️ Ответ содержит неточности или не раскрывает тему.';
+            }
         }
 
         totalScore += score;
         const resDiv = document.createElement('div');
         resDiv.className = 'result-item';
-        const scoreClass = score >= 8 ? 'high' : score >= 5 ? 'medium' : 'low';
+        let scoreClass = '';
+        if (score >= 8) scoreClass = 'high';
+        else if (score >= 5) scoreClass = 'medium';
+        else scoreClass = 'low';
+
         resDiv.innerHTML = `
             <h4>Вопрос ${idx + 1}: ${escapeHtml(q.title)}</h4>
             <div class="result-score ${scoreClass}">Оценка: ${score}/10</div>
             <div class="result-feedback"><strong>Комментарий:</strong> ${feedback}</div>
-            <div class="result-feedback"><strong>Объём ответа:</strong> ${userAnswer ? userAnswer.split(/\s+/).length : 0} слов</div>
+            <div class="result-feedback"><strong>Объем ответа:</strong> ${userAnswer ? userAnswer.split(/\s+/).length : 0} слов</div>
             <details class="result-details">
                 <summary>📖 Показать эталонный ответ</summary>
-                <div>${q.answerHtml}</div>
+                <div>${modelAnswer}</div>
             </details>
         `;
         resultsContainer.appendChild(resDiv);
@@ -686,7 +708,11 @@ function finishExam() {
 
     const maxScore = 30;
     const percentage = Math.round((totalScore / maxScore) * 100);
-    let grade = percentage >= 90 ? 'Отлично 🏆' : percentage >= 75 ? 'Хорошо 👍' : percentage >= 60 ? 'Удовлетворительно 📝' : 'Неудовлетворительно ❌';
+    let grade = '';
+    if (percentage >= 90) grade = 'Отлично 🏆';
+    else if (percentage >= 75) grade = 'Хорошо 👍';
+    else if (percentage >= 60) grade = 'Удовлетворительно 📝';
+    else grade = 'Неудовлетворительно ❌';
 
     document.getElementById('totalScoreDisplay').innerHTML = `
         Итоговый балл: ${totalScore} / ${maxScore} (${percentage}%)<br>
@@ -699,18 +725,23 @@ function resetExam() {
     document.getElementById('screenSelect').classList.add('active');
 }
 
-function extractKeywords(text) {
-    const tmp = document.createElement('div');
-    tmp.innerHTML = text;
-    const plain = tmp.innerText || tmp.textContent;
-    return plain.match(/[а-яА-ЯёЁ]{5,}/g) || [];
+function extractKeywords(html) {
+    const tempDiv = document.createElement('div');
+    tempDiv.innerHTML = html;
+    const text = tempDiv.innerText || tempDiv.textContent;
+    return text.match(/[а-яА-ЯёЁ]{5,}/g) || [];
 }
 
 document.getElementById('examModal').addEventListener('click', (e) => {
-    if (e.target === document.getElementById('examModal')) closeExam();
+    if (e.target === document.getElementById('examModal')) {
+        closeExam();
+    }
 });
+
 document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeExam();
+    if (e.key === 'Escape') {
+        closeExam();
+    }
 });
 </script>
 </body>
